@@ -1634,7 +1634,7 @@ function App() {
               <span className="kicker-divider">/</span>
               <span className="kicker-title">SELECTED WORK</span>
             </div>
-            <span className="kicker-tag">FEATURED WORK — 03 PRODUCTIONS</span>
+            <span className="kicker-tag">FEATURED WORK — 05 PRODUCTIONS</span>
           </div>
 
           <div className="section-header-block scroll-reveal">
@@ -2036,6 +2036,299 @@ function App() {
                 <span>2026 EDITION · INTERACTIVE ARCHITECTURE</span>
               </div>
             </article>
+
+            {/* PROJECT 04: DJ MITESHHH 75 */}
+            <article className="featured-project-card scroll-reveal">
+              <div className="project-top-bar">
+                <div className="project-tag">
+                  <span className="project-num">PROJECT / 04</span>
+                  <span className="project-type">DJ PORTFOLIO & MUSIC PLATFORM</span>
+                </div>
+                <div className="project-status-badge">
+                  <span className="status-dot" />
+                  <span>Production Live</span>
+                </div>
+              </div>
+
+              <div className="project-headline-row">
+                <h3 className="project-hero-title">DJ MITESHHH 75</h3>
+                <div className="project-actions">
+                  <a
+                    href="https://djmiteshhh-75.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-action-btn primary"
+                    onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                  >
+                    <span>Live Demo</span>
+                    <span className="btn-arrow">↗</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedProject("dj-miteshhh-75");
+                      soundEnabled && luxuryAudio.playTactileClick();
+                    }}
+                    className="editorial-action-btn secondary"
+                  >
+                    <span>View Project</span>
+                    <span className="btn-arrow">⊕</span>
+                  </button>
+                  <a
+                    href="https://github.com/ymitesh760-star/DJMITESHHH_75"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-action-btn secondary"
+                    onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                  >
+                    <span>GitHub Repo</span>
+                    <span className="btn-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="project-body-grid">
+                <div className="project-info-column">
+                  <div className="info-block">
+                    <h4 className="info-heading">OVERVIEW</h4>
+                    <p className="info-text">
+                      A premium, cinematic DJ portfolio website and private sound lab showcasing DJ Miteshhh 75&apos;s artist identity, music production, mashups, live performance edits, and 24-bit uncompressed WAV audio vault.
+                    </p>
+                  </div>
+
+                  <div className="info-block">
+                    <h4 className="info-heading">CORE CAPABILITIES & HIGHLIGHTS</h4>
+                    <ul className="algo-list">
+                      <li>
+                        <strong>Cinematic Dark UI & Visuals:</strong> Premium soundstage aesthetic engineered with responsive layouts, neon accents, and fluid motion choreography.
+                      </li>
+                      <li>
+                        <strong>Audio-Focused Interface:</strong> Immersive web audio engine with real-time waveform visualization, frequency response, and live performance playback.
+                      </li>
+                      <li>
+                        <strong>Private WAV Master Vault:</strong> Exclusive audio vault housing 24-bit uncompressed WAV master dubplates, club bootlegs, and festival edits.
+                      </li>
+                      <li>
+                        <strong>Studio Gear Rack & Cloud Telemetry:</strong> Interactive hardware gear rack, Firebase live track streaming, and curated multi-genre playlist curation.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="info-block">
+                    <h4 className="info-heading">TECH STACK & ARCHITECTURE</h4>
+                    <div className="tech-tags-cloud">
+                      <span>React 19</span>
+                      <span>TypeScript</span>
+                      <span>Tailwind CSS</span>
+                      <span>Framer Motion</span>
+                      <span>Firebase Firestore</span>
+                      <span>Firebase Storage</span>
+                      <span>Web Audio API</span>
+                      <span>Lucide React</span>
+                      <span>Vite</span>
+                      <span>Vercel Edge</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="project-interactive-column">
+                  <div
+                    className="project-preview-frame"
+                    onClick={() => {
+                      setSelectedProject("dj-miteshhh-75");
+                      soundEnabled && luxuryAudio.playTactileClick();
+                    }}
+                    onMouseMove={handleCardTilt}
+                    onMouseLeave={handleCardTiltReset}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        setSelectedProject("dj-miteshhh-75");
+                        soundEnabled && luxuryAudio.playTactileClick();
+                      }
+                    }}
+                    title="Click to view DJ Miteshhh 75 project details"
+                  >
+                    <div className="browser-chrome-bar">
+                      <div className="browser-dots">
+                        <span className="b-dot close" />
+                        <span className="b-dot min" />
+                        <span className="b-dot max" />
+                      </div>
+                      <div className="browser-url-pill">
+                        <span>https://djmiteshhh-75.vercel.app</span>
+                      </div>
+                      <div className="browser-action-hint">
+                        <span>View Details ⊕</span>
+                      </div>
+                    </div>
+                    <div className="project-image-wrap">
+                      <img
+                        src="/projects/dj-miteshhh-75.jpg"
+                        alt="DJ MITESHHH 75 — Cinematic DJ Portfolio & Sound Lab Preview"
+                        className="project-showcase-img"
+                        loading="lazy"
+                      />
+                      <div className="project-img-overlay">
+                        <span className="overlay-badge">Click to Explore Details ⊕</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="project-card-footer">
+                <span>EXPLORE LIVE PRODUCTION AT DJMITESHHH-75.VERCEL.APP</span>
+                <span>2026 EDITION · DJ PORTFOLIO & SOUND PLATFORM</span>
+              </div>
+            </article>
+
+            {/* PROJECT 05: STYLENEST */}
+            <article className="featured-project-card scroll-reveal">
+              <div className="project-top-bar">
+                <div className="project-tag">
+                  <span className="project-num">PROJECT / 05</span>
+                  <span className="project-type">FULL-STACK E-COMMERCE</span>
+                </div>
+                <div className="project-status-badge">
+                  <span className="status-dot" />
+                  <span>Production Live</span>
+                </div>
+              </div>
+
+              <div className="project-headline-row">
+                <h3 className="project-hero-title">STYLENEST</h3>
+                <div className="project-actions">
+                  <a
+                    href="https://stylenest-ecommerce-flame.vercel.app/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-action-btn primary"
+                    onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                  >
+                    <span>Live Demo</span>
+                    <span className="btn-arrow">↗</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedProject("stylenest");
+                      soundEnabled && luxuryAudio.playTactileClick();
+                    }}
+                    className="editorial-action-btn secondary"
+                  >
+                    <span>View Project</span>
+                    <span className="btn-arrow">⊕</span>
+                  </button>
+                  <a
+                    href="https://github.com/ymitesh760-star/StyleNest-Ecommerce"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-action-btn secondary"
+                    onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                  >
+                    <span>GitHub</span>
+                    <span className="btn-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="project-body-grid">
+                <div className="project-info-column">
+                  <div className="info-block">
+                    <h4 className="info-heading">OVERVIEW</h4>
+                    <p className="info-text">
+                      StyleNest is a modern fashion e-commerce website designed to deliver a seamless online shopping experience with an elegant interface for exploring fashion products, royal Indian couture, and contemporary streetwear drops.
+                    </p>
+                  </div>
+
+                  <div className="info-block">
+                    <h4 className="info-heading">CORE CAPABILITIES & HIGHLIGHTS</h4>
+                    <ul className="algo-list">
+                      <li>
+                        <strong>Fashion Shopping & Product Discovery:</strong> Fluid catalog browsing across luxury Indian couture, contemporary streetwear, footwear, and limited collaborative drops.
+                      </li>
+                      <li>
+                        <strong>Modern E-Commerce UI:</strong> Refined Royal Burgundy and Champagne haute couture visual design, dynamic category pills, and intuitive shopping bag management.
+                      </li>
+                      <li>
+                        <strong>Full-Stack Firebase Architecture:</strong> Cloud Firestore database synchronizing product catalogs, inventory counts, and customer order records in real-time.
+                      </li>
+                      <li>
+                        <strong>Interactive UX & Mobile Polish:</strong> Fully responsive across mobile, tablet, and desktop viewports with fluid transitions, size pickers, and checkout validation.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div className="info-block">
+                    <h4 className="info-heading">TECH STACK & ARCHITECTURE</h4>
+                    <div className="tech-tags-cloud">
+                      <span>React 18</span>
+                      <span>TypeScript</span>
+                      <span>Tailwind CSS</span>
+                      <span>Firebase Firestore</span>
+                      <span>React Router v6</span>
+                      <span>Lucide React</span>
+                      <span>Node.js</span>
+                      <span>Vite</span>
+                      <span>Vercel Edge</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="project-interactive-column">
+                  <div
+                    className="project-preview-frame"
+                    onClick={() => {
+                      setSelectedProject("stylenest");
+                      soundEnabled && luxuryAudio.playTactileClick();
+                    }}
+                    onMouseMove={handleCardTilt}
+                    onMouseLeave={handleCardTiltReset}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        setSelectedProject("stylenest");
+                        soundEnabled && luxuryAudio.playTactileClick();
+                      }
+                    }}
+                    title="Click to view StyleNest project details"
+                  >
+                    <div className="browser-chrome-bar">
+                      <div className="browser-dots">
+                        <span className="b-dot close" />
+                        <span className="b-dot min" />
+                        <span className="b-dot max" />
+                      </div>
+                      <div className="browser-url-pill">
+                        <span>https://stylenest-ecommerce-flame.vercel.app</span>
+                      </div>
+                      <div className="browser-action-hint">
+                        <span>View Details ⊕</span>
+                      </div>
+                    </div>
+                    <div className="project-image-wrap">
+                      <img
+                        src="/projects/stylenest.jpg"
+                        alt="StyleNest — Modern Luxury Fashion E-Commerce Website Preview"
+                        className="project-showcase-img"
+                        loading="lazy"
+                      />
+                      <div className="project-img-overlay">
+                        <span className="overlay-badge">Click to Explore Details ⊕</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="project-card-footer">
+                <span>EXPLORE LIVE PRODUCTION AT STYLENEST-ECOMMERCE-FLAME.VERCEL.APP</span>
+                <span>2026 EDITION · FULL-STACK E-COMMERCE</span>
+              </div>
+            </article>
           </div>
         </section>
 
@@ -2225,6 +2518,10 @@ function App() {
                     ? "PROJECT / 02 · FULL-STACK E-COMMERCE"
                     : selectedProject === "all-projects-cards"
                     ? "PROJECT / 03 · INTERACTIVE SHOWCASE & 3D WEBGL"
+                    : selectedProject === "dj-miteshhh-75"
+                    ? "PROJECT / 04 · DJ PORTFOLIO & SOUND PLATFORM"
+                    : selectedProject === "stylenest"
+                    ? "PROJECT / 05 · FULL-STACK E-COMMERCE"
                     : "PROJECT / 01 · ALGORITHM VISUALIZATION"}
                 </span>
               </div>
@@ -2441,6 +2738,212 @@ function App() {
                       <span>Framer Motion</span>
                       <span>Lucide React</span>
                       <span>CSS Grid & Flexbox</span>
+                      <span>Vercel Edge</span>
+                    </div>
+                  </div>
+                </>
+              ) : selectedProject === "dj-miteshhh-75" ? (
+                <>
+                  <div className="modal-hero-header">
+                    <span className="modal-eyebrow">THE PRIVATE SOUND LAB 2026 · PRODUCTION MUSIC PLATFORM</span>
+                    <h2 id="modal-project-title" className="modal-title">DJ MITESHHH 75</h2>
+                    <p className="modal-lead">
+                      An ultra-premium, cinematic DJ portfolio website and sound laboratory engineered to showcase DJ Miteshhh 75&apos;s identity, music productions, live performance edits, mashups, and exclusive 24-bit uncompressed WAV master dubplate vault.
+                    </p>
+
+                    <div className="modal-cta-row">
+                      <a
+                        href="https://djmiteshhh-75.vercel.app/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="editorial-action-btn primary"
+                        onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                      >
+                        <span>Launch Live Demo</span>
+                        <span className="btn-arrow">↗</span>
+                      </a>
+                      <a
+                        href="https://github.com/ymitesh760-star/DJMITESHHH_75"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="editorial-action-btn secondary"
+                        onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                      >
+                        <span>GitHub Repository</span>
+                        <span className="btn-arrow">↗</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="modal-image-showcase">
+                    <div className="browser-chrome-bar">
+                      <div className="browser-dots">
+                        <span className="b-dot close" />
+                        <span className="b-dot min" />
+                        <span className="b-dot max" />
+                      </div>
+                      <div className="browser-url-pill">
+                        <span>https://djmiteshhh-75.vercel.app</span>
+                      </div>
+                      <span className="browser-badge">Live Production</span>
+                    </div>
+                    <img
+                      src="/projects/dj-miteshhh-75.jpg"
+                      alt="DJ MITESHHH 75 Live Sound Lab Showcase"
+                      className="modal-feature-img"
+                    />
+                  </div>
+
+                  <div className="modal-details-grid">
+                    <div className="modal-detail-card">
+                      <h3 className="modal-card-title">ACOUSTIC ARCHITECTURE & SOUND LAB</h3>
+                      <p className="modal-card-text">
+                        Engineered as a high-fidelity digital stage and private acoustic laboratory:
+                      </p>
+                      <ul className="modal-feature-list">
+                        <li>
+                          <strong>Audiophile Sound Vault:</strong> Instant streaming and cataloging of 24-bit uncompressed master dubplates, club bootlegs, and festival VIP edits.
+                        </li>
+                        <li>
+                          <strong>Dynamic Audio Visualizer:</strong> Real-time frequency response curves and rhythmic waveform animations built on the Web Audio API.
+                        </li>
+                        <li>
+                          <strong>Curated Playlists & BPM Tracking:</strong> Multi-genre setlists categorized with tempo, energy level, and live performance tags.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="modal-detail-card">
+                      <h3 className="modal-card-title">GEAR RACK, CLOUD & PERFORMANCE</h3>
+                      <ul className="modal-feature-list">
+                        <li>
+                          <strong>Interactive Studio Gear Rack:</strong> Tactile hardware representations of pioneer CDJ-3000 decks, master mixers, and analog synthesizers.
+                        </li>
+                        <li>
+                          <strong>Firebase Cloud Infrastructure:</strong> Cloud Firestore database streaming live track telemetry, real-time plays, and cloud storage audio hosting.
+                        </li>
+                        <li>
+                          <strong>Cinematic Soundstage UX:</strong> Ultra-sleek dark aesthetic with fluid Framer Motion transitions, responsive cross-device layout, and bespoke artist branding.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="modal-tech-section">
+                    <h4 className="info-heading">VERIFIED TECH STACK</h4>
+                    <div className="tech-tags-cloud">
+                      <span>React 19</span>
+                      <span>TypeScript</span>
+                      <span>Tailwind CSS</span>
+                      <span>Framer Motion</span>
+                      <span>Firebase Firestore</span>
+                      <span>Firebase Storage</span>
+                      <span>Web Audio API</span>
+                      <span>Lucide React</span>
+                      <span>Vite Tooling</span>
+                      <span>Vercel Edge</span>
+                    </div>
+                  </div>
+                </>
+              ) : selectedProject === "stylenest" ? (
+                <>
+                  <div className="modal-hero-header">
+                    <span className="modal-eyebrow">HAUTE COUTURE 2026 · PRODUCTION E-COMMERCE</span>
+                    <h2 id="modal-project-title" className="modal-title">STYLENEST</h2>
+                    <p className="modal-lead">
+                      StyleNest is a modern fashion e-commerce website designed to deliver a seamless online shopping experience with an elegant interface for exploring fashion products, royal Indian couture, artisanal footwear, and collaborative streetwear drops.
+                    </p>
+
+                    <div className="modal-cta-row">
+                      <a
+                        href="https://stylenest-ecommerce-flame.vercel.app/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="editorial-action-btn primary"
+                        onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                      >
+                        <span>Launch Live Demo</span>
+                        <span className="btn-arrow">↗</span>
+                      </a>
+                      <a
+                        href="https://github.com/ymitesh760-star/StyleNest-Ecommerce"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="editorial-action-btn secondary"
+                        onClick={() => soundEnabled && luxuryAudio.playTactileClick()}
+                      >
+                        <span>GitHub Repository</span>
+                        <span className="btn-arrow">↗</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="modal-image-showcase">
+                    <div className="browser-chrome-bar">
+                      <div className="browser-dots">
+                        <span className="b-dot close" />
+                        <span className="b-dot min" />
+                        <span className="b-dot max" />
+                      </div>
+                      <div className="browser-url-pill">
+                        <span>https://stylenest-ecommerce-flame.vercel.app</span>
+                      </div>
+                      <span className="browser-badge">Live Production</span>
+                    </div>
+                    <img
+                      src="/projects/stylenest.jpg"
+                      alt="StyleNest Live Fashion E-Commerce Showcase"
+                      className="modal-feature-img"
+                    />
+                  </div>
+
+                  <div className="modal-details-grid">
+                    <div className="modal-detail-card">
+                      <h3 className="modal-card-title">MODERN COMMERCE ARCHITECTURE</h3>
+                      <p className="modal-card-text">
+                        Engineered for fluid product exploration and high-conversion fashion retail:
+                      </p>
+                      <ul className="modal-feature-list">
+                        <li>
+                          <strong>Product Discovery & Category Navigation:</strong> Instant filtering across Royal Indian couture, contemporary streetwear, footwear, and collaborative drops.
+                        </li>
+                        <li>
+                          <strong>Interactive Shopping Bag & Wishlist:</strong> Real-time state synchronization for cart management, size selection, dynamic subtotal calculations, and discount validation.
+                        </li>
+                        <li>
+                          <strong>Seamless Checkout Pipeline:</strong> Streamlined delivery forms, promo code activation, and celebratory confetti upon order completion.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="modal-detail-card">
+                      <h3 className="modal-card-title">CLOUD BACKEND & PERFORMANCE</h3>
+                      <ul className="modal-feature-list">
+                        <li>
+                          <strong>Firebase Cloud Firestore:</strong> Real-time cloud database housing structured product catalogs, categories, inventory status, and user session data.
+                        </li>
+                        <li>
+                          <strong>Editorial Burgundy & Champagne Aesthetics:</strong> Bespoke luxury palette with smooth scroll behavior, tailored typography, and refined hover physics.
+                        </li>
+                        <li>
+                          <strong>Cross-Device Optimization:</strong> Fully responsive interface optimized for ultra-smooth touch navigation across iOS, Android, tablets, and desktop displays.
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="modal-tech-section">
+                    <h4 className="info-heading">VERIFIED TECH STACK</h4>
+                    <div className="tech-tags-cloud">
+                      <span>React 18</span>
+                      <span>TypeScript</span>
+                      <span>Tailwind CSS</span>
+                      <span>Firebase Firestore</span>
+                      <span>Firebase Storage</span>
+                      <span>React Router v6</span>
+                      <span>Lucide React</span>
+                      <span>Node.js</span>
+                      <span>Vite Tooling</span>
                       <span>Vercel Edge</span>
                     </div>
                   </div>
