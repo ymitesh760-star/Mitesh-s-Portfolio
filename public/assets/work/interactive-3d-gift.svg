@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+  <rect width="640" height="440" fill="#f3ecdc"/>
+  <defs>
+    <pattern id="creamdots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#d3c8b1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="440" fill="url(#creamdots)"/>
+  <text x="48" y="64" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#1b2560">05 · Mobile Interactive</text>
+  <!-- Isometric 3D Gift Box + Sound waves -->
+  <g stroke="#1b2560" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Left face -->
+    <polygon points="210,196 320,256 320,348 210,288" fill="#1b2560"/>
+    <!-- Right face -->
+    <polygon points="320,256 430,196 430,288 320,348" fill="#2c3a85"/>
+    <!-- Top floating lid -->
+    <g transform="translate(0,-18)">
+      <polygon points="200,186 320,122 440,186 320,248" fill="#f6f2e9"/>
+      <!-- Ribbon cross on lid -->
+      <path d="M260,154 L380,217 M260,217 L380,154" stroke="#ff5a36" stroke-width="10"/>
+      <!-- Bow loops -->
+      <path d="M320,180 C286,138 250,148 278,176 C294,190 312,184 320,180 Z" fill="#ff5a36" stroke="#1b2560" stroke-width="2"/>
+      <path d="M320,180 C354,138 390,148 362,176 C346,190 328,184 320,180 Z" fill="#ff5a36" stroke="#1b2560" stroke-width="2"/>
+      <circle cx="320" cy="180" r="8" fill="#ff5a36"/>
+    </g>
+    <!-- Ribbons on box faces -->
+    <path d="M265,226 V318 M375,226 V318" stroke="#ff5a36" stroke-width="9"/>
+    <!-- Sound waves -->
+    <path d="M138 214 Q122 246 138 278" fill="none" stroke="#1b2560" stroke-width="2.5"/>
+    <path d="M114 198 Q90 246 114 294" fill="none" stroke="#ff5a36" stroke-width="2.5"/>
+    <path d="M502 214 Q518 246 502 278" fill="none" stroke="#1b2560" stroke-width="2.5"/>
+    <path d="M526 198 Q550 246 526 294" fill="none" stroke="#ff5a36" stroke-width="2.5"/>
+    <!-- Sparkles -->
+    <path d="M180 124 L184 136 L196 140 L184 144 L180 156 L176 144 L164 140 L176 136 Z" fill="#f2d675" stroke="#1b2560" stroke-width="1.6"/>
+    <path d="M468 112 L471 121 L480 124 L471 127 L468 136 L465 127 L456 124 L465 121 Z" fill="#ff5a36" stroke="#1b2560" stroke-width="1.6"/>
+  </g>
+  <text x="592" y="392" text-anchor="end" font-family="monospace" font-size="12" fill="#1b2560" opacity="0.75">3D GIFT · AUDIO SYNC</text>
+</svg>

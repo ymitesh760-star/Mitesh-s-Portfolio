@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" width="640" height="440">
+  <rect width="640" height="440" fill="#d8e3d9"/>
+  <!-- Subtle ruled notebook lines -->
+  <g stroke="#b7cbb9" stroke-width="1" opacity="0.6">
+    <line x1="0" y1="88" x2="640" y2="88"/>
+    <line x1="0" y1="132" x2="640" y2="132"/>
+    <line x1="0" y1="176" x2="640" y2="176"/>
+    <line x1="0" y1="220" x2="640" y2="220"/>
+    <line x1="0" y1="264" x2="640" y2="264"/>
+    <line x1="0" y1="308" x2="640" y2="308"/>
+    <line x1="0" y1="352" x2="640" y2="352"/>
+  </g>
+  <text x="48" y="64" font-family="Georgia, serif" font-style="italic" font-size="22" fill="#1f4738">03 · Digital Catalog</text>
+  <!-- Bookshelf illustration -->
+  <g stroke="#1f4738" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Shelf plank -->
+    <rect x="86" y="302" width="468" height="16" rx="4" fill="#1f4738"/>
+    <!-- Vertical & tilted books -->
+    <rect x="116" y="148" width="46" height="154" rx="4" fill="#f6f2e9"/>
+    <line x1="126" y1="174" x2="152" y2="174"/>
+    <line x1="126" y1="274" x2="152" y2="274"/>
+
+    <rect x="172" y="176" width="38" height="126" rx="4" fill="#1f6f54"/>
+    <line x1="180" y1="202" x2="202" y2="202" stroke="#f6f2e9"/>
+
+    <rect x="220" y="132" width="52" height="170" rx="4" fill="#ff5a36"/>
+    <circle cx="246" cy="184" r="10" fill="none" stroke="#f6f2e9" stroke-width="2"/>
+    <line x1="232" y1="264" x2="260" y2="264" stroke="#f6f2e9"/>
+
+    <rect x="282" y="164" width="42" height="138" rx="4" fill="#f2d675"/>
+    <line x1="292" y1="194" x2="314" y2="194"/>
+
+    <rect x="334" y="182" width="34" height="120" rx="4" fill="#f6f2e9"/>
+    <path d="M351 182 V226 L345 218 L351 212 L357 218 Z" fill="#1b2560" stroke="#1b2560" stroke-width="1"/>
+
+    <!-- Tilted book -->
+    <g transform="rotate(-18 424 298)">
+      <rect x="394" y="148" width="44" height="152" rx="4" fill="#1b2560"/>
+      <line x1="404" y1="178" x2="428" y2="178" stroke="#f6f2e9"/>
+      <line x1="404" y1="268" x2="428" y2="268" stroke="#f6f2e9"/>
+    </g>
+
+    <!-- Open index card badge -->
+    <rect x="444" y="114" width="108" height="72" rx="6" fill="#f6f2e9" stroke="#1f4738" stroke-width="2"/>
+    <text x="498" y="146" text-anchor="middle" font-family="monospace" font-size="11" fill="#1f4738" stroke="none">ISBN · JS</text>
+    <path d="M460 162 H534 M460 172 H514" stroke="#1f6f54" stroke-width="2"/>
+  </g>
+  <text x="592" y="392" text-anchor="end" font-family="monospace" font-size="12" fill="#1f4738" opacity="0.75">E-LIBRARY SYSTEM</text>
+</svg>
