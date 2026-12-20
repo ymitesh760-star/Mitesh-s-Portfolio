@@ -398,9 +398,23 @@ export function createHeroController({
   doodleCanvas.addEventListener('pointercancel', onPointerUp);
   clearBtn.addEventListener('click', clearDoodles);
 
+  function setInkColor(nextColor) {
+    if (!nextColor || nextColor === introInkColor) return;
+    introInkColor = nextColor;
+    // Brief subtle opacity fade so the canvas word shifts ink smoothly
+    heroCanvas.classList.add('is-ink-shifting');
+    requestAnimationFrame(() => {
+      drawWordAt(lastProgress);
+      setTimeout(() => {
+        heroCanvas.classList.remove('is-ink-shifting');
+      }, 180);
+    });
+  }
+
   return {
     startIntro,
     finishIntroImmediately,
+    setInkColor,
     isIntroDone: () => introDone,
     isDoodling: () => isDoodling,
     resize: () => {

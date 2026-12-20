@@ -6,6 +6,7 @@ import './styles.css';
 import { createFountainPenSVG, createInkBottleSVG, createWaxSealSVG } from './props.js';
 import { createHeroController } from './heroCalligraphy.js';
 import { createScrollInkLayer } from './scrollInk.js';
+import { createPenSound } from './penSound.js';
 
 const INK_PALETTE = [
   { hex: '#1b2560', name: 'Deep Blue-Black' },
@@ -52,6 +53,8 @@ function init() {
   const inkRipple = document.getElementById('inkRipple');
   const inkSwatchLabel = document.getElementById('inkSwatchLabel');
   const waxSealEl = document.getElementById('waxSeal');
+  const sealToastEl = document.getElementById('sealToast');
+  const soundToggleBtn = document.getElementById('soundToggleBtn');
   const penLayer = document.getElementById('penLayer');
   const penRig = document.getElementById('penRig');
   const penMount = document.getElementById('penMount');
@@ -60,11 +63,30 @@ function init() {
   // State
   let inkIndex = loadInkIndex();
   const getInkColor = () => INK_PALETTE[inkIndex].hex;
+  const penSound = createPenSound();
+
+  function syncSoundButton() {
+    const on = penSound.isEnabled();
+    soundToggleBtn?.classList.toggle('is-on', on);
+    soundToggleBtn?.setAttribute('aria-pressed', String(on));
+  }
+  syncSoundButton();
+
+  soundToggleBtn?.addEventListener('click', () => {
+    penSound.toggle();
+    syncSoundButton();
+  });
+
+  // Unlock AudioContext cleanly on first user gesture if user previously opted in
+  window.addEventListener('pointerdown', () => penSound.unlock(), { once: true });
 
   // Mount glossy inline SVG props
   penMount.innerHTML = createFountainPenSVG();
   inkBottleMount.innerHTML = createInkBottleSVG(getInkColor());
   waxSealEl.innerHTML = createWaxSealSVG();
+
+  let heroController = null;
+  let scrollInk = null;
 
   function applyInkColor(hex, label) {
     document.documentElement.style.setProperty('--ink', hex);
@@ -76,6 +98,8 @@ function init() {
       el.setAttribute('fill', hex);
     });
     inkDropEl.style.background = hex;
+    heroController?.setInkColor(hex);
+    scrollInk?.updateInkColor(hex);
   }
 
   applyInkColor(INK_PALETTE[inkIndex].hex, INK_PALETTE[inkIndex].name);
@@ -120,9 +144,12 @@ function init() {
       // Smoothly ease 55% toward target each frame (normalized around 60fps)
       const ease = 1 - Math.pow(1 - 0.55, dt * 60);
       const prevX = pen.x;
+      const prevY = pen.y;
       pen.x += (pen.targetX - pen.x) * ease;
       pen.y += (pen.targetY - pen.y) * ease;
       pen.vx = pen.x - prevX;
+      const penSpeed = Math.hypot(pen.vx, pen.y - prevY);
+      penSound.update(pen.writing && !pen.dipping, penSpeed);
 
       // Velocity-based tilt up to ±9deg around base ~32deg
       const tiltOffset = Math.max(-9, Math.min(9, pen.vx * 0.42));
@@ -140,9 +167,7 @@ function init() {
   }
 
   // ---------------- Hero Controller ----------------
-  let scrollInk = null;
-
-  const heroController = createHeroController({
+  heroController = createHeroController({
     heroEl,
     heroCanvas,
     greetingEl,
@@ -256,6 +281,43 @@ function init() {
   }
 
   inkBottleBtn.addEventListener('click', handleBottleDip);
+
+  // ---------------- Interactive Wax Seal (Stamp Bounce + Copy Email) ----------------
+  let toastTimer = 0;
+
+  async function copyEmailFromSeal() {
+    waxSealEl.classList.remove('is-bouncing');
+    void waxSealEl.offsetWidth;
+    waxSealEl.classList.add('is-bouncing');
+
+    const email = 'ymitesh760@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = email;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch {
+        // Ignore copy fallback failure
+      }
+      document.body.removeChild(ta);
+    }
+
+    if (sealToastEl) {
+      sealToastEl.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => {
+        sealToastEl.classList.remove('is-visible');
+      }, 2200);
+    }
+  }
+
+  waxSealEl?.addEventListener('click', copyEmailFromSeal);
 
   // ---------------- Debounced Resize (150ms) ----------------
   let resizeTimer = 0;

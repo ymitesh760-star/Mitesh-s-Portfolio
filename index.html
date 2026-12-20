@@ -54,9 +54,31 @@
           <a href="#contact">Contact</a>
         </nav>
 
-        <a href="#contact" class="pill pill-dark nav-cta">
-          Let's talk <span aria-hidden="true">↗</span>
-        </a>
+        <div class="nav-right">
+          <button
+            type="button"
+            id="soundToggleBtn"
+            class="sound-toggle-btn"
+            aria-label="Toggle pen writing sound"
+            aria-pressed="false"
+            title="pen sound"
+          >
+            <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+            <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+          </button>
+
+          <a href="#contact" class="pill pill-dark nav-cta">
+            Let's talk <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
     </header>
 
@@ -421,8 +443,20 @@
             </a>
           </div>
 
-          <!-- Wax Seal (drops in after the heart is drawn) -->
-          <div id="waxSeal" class="wax-seal" aria-hidden="true"></div>
+          <!-- Wax Seal (drops in after the heart is drawn; clickable to copy email) -->
+          <div class="wax-seal-wrap">
+            <button
+              type="button"
+              id="waxSeal"
+              class="wax-seal"
+              aria-label="Copy email address"
+              title="Tap seal to copy email"
+            ></button>
+            <span class="wax-seal-hint" aria-hidden="true">tap seal to copy email</span>
+            <span id="sealToast" class="seal-toast" role="status" aria-live="polite">
+              copied ymitesh760@gmail.com ✓
+            </span>
+          </div>
         </div>
       </section>
 

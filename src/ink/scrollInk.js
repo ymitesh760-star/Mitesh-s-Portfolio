@@ -441,9 +441,18 @@ export function createScrollInkLayer({
     waxSealEl?.classList.add('is-stamped');
   }
 
+  function updateInkColor(nextColor) {
+    if (!nextColor) return;
+    for (const seg of segments) {
+      seg.color = nextColor;
+      seg.el.setAttribute('stroke', nextColor);
+    }
+  }
+
   return {
     buildPaths,
     update,
+    updateInkColor,
     getScrollRatio,
     showAllImmediately,
   };
