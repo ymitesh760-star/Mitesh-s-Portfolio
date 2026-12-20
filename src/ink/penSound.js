@@ -1,6 +1,6 @@
 // =====================================================================
 // Subtle Fountain Pen Writing Sound (Web Audio API — zero external MP3s)
-// Filtered pink-ish noise modulated gently by pen velocity
+// Strict idle-silence gating: gain stays at 0 unless actively scrolling or drawing
 // Muted by default; preference persisted in localStorage
 // =====================================================================
 
@@ -25,23 +25,62 @@ function saveSoundPref(enabled) {
 export function createPenSound() {
   let enabled = loadSoundPref();
   let ctx = null;
+  let sourceNode = null;
   let gainNode = null;
   let bandpass = null;
-  let started = false;
+  let stopTimer = 0;
+
+  function teardownSource() {
+    clearTimeout(stopTimer);
+    if (sourceNode) {
+      try {
+        sourceNode.stop();
+        sourceNode.disconnect();
+      } catch {
+        // Already stopped
+      }
+      sourceNode = null;
+    }
+    if (bandpass) {
+      try { bandpass.disconnect(); } catch {}
+      bandpass = null;
+    }
+    if (gainNode) {
+      try { gainNode.disconnect(); } catch {}
+      gainNode = null;
+    }
+  }
+
+  function silenceImmediately(tc = 0.03) {
+    clearTimeout(stopTimer);
+    if (!ctx || !gainNode) return;
+    const now = ctx.currentTime;
+    gainNode.gain.cancelScheduledValues(now);
+    gainNode.gain.setTargetAtTime(0, now, tc);
+  }
+
+  function scheduleStop(delayMs = 90) {
+    clearTimeout(stopTimer);
+    stopTimer = window.setTimeout(() => {
+      silenceImmediately(0.03);
+    }, delayMs);
+  }
 
   function ensureGraph() {
-    if (started) return true;
+    if (sourceNode && ctx && gainNode && bandpass) return true;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return false;
 
     try {
-      ctx = new AudioCtx();
-      // 2-second soft pink noise buffer for natural paper grain
+      teardownSource();
+      if (!ctx) ctx = new AudioCtx();
+
       const sampleRate = ctx.sampleRate;
       const length = sampleRate * 2;
       const buffer = ctx.createBuffer(1, length, sampleRate);
       const data = buffer.getChannelData(0);
 
+      // Healthy pink/white blend (~0.35 peak) so laptop speakers reproduce it clearly
       let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
       for (let i = 0; i < length; i++) {
         const white = Math.random() * 2 - 1;
@@ -51,84 +90,107 @@ export function createPenSound() {
         b3 = 0.86650 * b3 + white * 0.3104856;
         b4 = 0.55000 * b4 + white * 0.5329522;
         b5 = -0.7616 * b5 - white * 0.0168980;
-        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.14;
         b6 = white * 0.115926;
+        data[i] = Math.max(-0.9, Math.min(0.9, pink * 0.72 + white * 0.14));
       }
 
-      const source = ctx.createBufferSource();
-      source.buffer = buffer;
-      source.loop = true;
-
-      // Highpass removes rumble; bandpass shapes crisp nib-on-paper texture
-      const highpass = ctx.createBiquadFilter();
-      highpass.type = 'highpass';
-      highpass.frequency.value = 1400;
+      sourceNode = ctx.createBufferSource();
+      sourceNode.buffer = buffer;
+      sourceNode.loop = true;
 
       bandpass = ctx.createBiquadFilter();
       bandpass.type = 'bandpass';
-      bandpass.frequency.value = 3400;
-      bandpass.Q.value = 1.6;
+      bandpass.frequency.value = 2650;
+      bandpass.Q.value = 1.2;
 
       gainNode = ctx.createGain();
-      gainNode.gain.value = 0;
+      gainNode.gain.value = 0; // Strictly silent by default
 
-      source.connect(highpass);
-      highpass.connect(bandpass);
+      sourceNode.connect(bandpass);
       bandpass.connect(gainNode);
       gainNode.connect(ctx.destination);
-      source.start();
-
-      started = true;
+      sourceNode.start();
       return true;
     } catch {
       return false;
     }
   }
 
-  function unlock() {
+  function playConfirmationScratch() {
+    if (!ctx || !gainNode || !bandpass || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
+    bandpass.frequency.setTargetAtTime(2800, now, 0.01);
+    gainNode.gain.cancelScheduledValues(now);
+    gainNode.gain.setValueAtTime(0.0001, now);
+    gainNode.gain.linearRampToValueAtTime(0.16, now + 0.02);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.085);
+    scheduleStop(95);
+  }
+
+  async function unlock() {
     if (!enabled) return;
     if (!ensureGraph()) return;
     if (ctx.state === 'suspended') {
-      ctx.resume().catch(() => {});
+      try {
+        await ctx.resume();
+      } catch {
+        // Ignore resume errors
+      }
     }
   }
 
-  function setEnabled(next) {
+  async function setEnabled(next) {
     enabled = Boolean(next);
     saveSoundPref(enabled);
     if (enabled) {
-      unlock();
-    } else if (gainNode && ctx) {
-      gainNode.gain.setTargetAtTime(0, ctx.currentTime, 0.04);
+      await unlock();
+      playConfirmationScratch();
+    } else {
+      silenceImmediately(0.02);
     }
     return enabled;
   }
 
-  function toggle() {
+  async function toggle() {
     return setEnabled(!enabled);
   }
 
-  // Called once per animation frame with active writing flag and pen speed
-  function update(writing, speed) {
-    if (!enabled || !started || !gainNode || !ctx || ctx.state !== 'running') return;
+  // Trigger only on active scroll change (|deltaY| > 1px)
+  function triggerScrollScratch(deltaY) {
+    if (!enabled || !sourceNode || !gainNode || !ctx || ctx.state !== 'running') return;
+    if (Math.abs(deltaY) <= 1) return;
 
+    const norm = Math.min(1, Math.max(0.18, Math.abs(deltaY) / 90));
     const now = ctx.currentTime;
-    const clampedSpeed = Math.min(1, Math.max(0, speed / 12));
+    bandpass.frequency.setTargetAtTime(2250 + norm * 900, now, 0.025);
+    gainNode.gain.cancelScheduledValues(now);
+    gainNode.gain.setTargetAtTime(0.12 + norm * 0.1, now, 0.02);
+    scheduleStop(90);
+  }
 
-    if (writing && clampedSpeed > 0.03) {
-      const targetGain = 0.018 + clampedSpeed * 0.065;
-      const targetFreq = 2600 + clampedSpeed * 2100;
-      gainNode.gain.setTargetAtTime(targetGain, now, 0.035);
-      bandpass.frequency.setTargetAtTime(targetFreq, now, 0.04);
-    } else {
-      gainNode.gain.setTargetAtTime(0, now, 0.06);
-    }
+  // Trigger only while actively dragging/drawing on the hero canvas
+  function triggerDrawScratch(speed = 5) {
+    if (!enabled || !sourceNode || !gainNode || !ctx || ctx.state !== 'running') return;
+    const norm = Math.min(1, Math.max(0.2, speed / 10));
+    const now = ctx.currentTime;
+    bandpass.frequency.setTargetAtTime(2350 + norm * 850, now, 0.02);
+    gainNode.gain.cancelScheduledValues(now);
+    gainNode.gain.setTargetAtTime(0.12 + norm * 0.08, now, 0.02);
+    scheduleStop(90);
+  }
+
+  function stop() {
+    silenceImmediately(0.03);
   }
 
   return {
     isEnabled: () => enabled,
+    getState: () => (ctx ? ctx.state : 'uninitialized'),
     toggle,
     unlock,
-    update,
+    triggerScrollScratch,
+    triggerDrawScratch,
+    stop,
   };
 }

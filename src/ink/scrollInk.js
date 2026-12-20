@@ -217,9 +217,9 @@ export function createScrollInkLayer({
       weight: 0.75,
     });
 
-    // 3. Process 4 zigzag steps
-    let prevX = rProcess.left + 160;
-    let prevY = rProcess.bottom + 12;
+    // 3. Process 4 zigzag steps (smooth diagonal threads, no vertical jump over text)
+    let prevX = rProcess.left + Math.min(rProcess.width * 0.45, 160);
+    let prevY = rProcess.bottom + 14;
 
     const stepEls = Array.from(document.querySelectorAll('.process-step'));
     stepEls.forEach((stepEl, idx) => {
@@ -228,15 +228,17 @@ export function createScrollInkLayer({
       const iconPaths = Array.from(stepEl.querySelectorAll('[data-step-icon] path'));
       const rBadge = rectInPage(badge, pageRect);
       const rTitle = rectInPage(title, pageRect);
+      const isLeftStep = idx % 2 === 0;
 
-      // Connecting thread
+      // Connecting curved thread from previous step's badge bottom to current badge top
+      const sway = isLeftStep ? -42 : 42;
       rawItems.push({
-        d: makeThread(prevX, prevY, rBadge.cx, rBadge.top + 4, idx % 2 === 0 ? -46 : 46),
+        d: makeThread(prevX, prevY, rBadge.cx, rBadge.top + 2, sway),
         width: 2.0,
-        opacity: 0.55,
-        weight: 0.8,
+        opacity: 0.58,
+        weight: 0.72,
         onUpdate: (p) => {
-          if (p > 0.25) stepEl.classList.add('is-active');
+          if (p > 0.08) stepEl.classList.add('is-active');
           else stepEl.classList.remove('is-active');
         },
       });
@@ -246,7 +248,10 @@ export function createScrollInkLayer({
         d: makeWobblyCircle(rBadge.cx, rBadge.cy, rBadge.width * 0.48),
         width: 2.6,
         opacity: 0.92,
-        weight: 0.75,
+        weight: 0.65,
+        onUpdate: (p) => {
+          if (p > 0.01) stepEl.classList.add('is-active');
+        },
       });
 
       // Step title underline
@@ -254,7 +259,7 @@ export function createScrollInkLayer({
         d: makeUnderline(rTitle.left - 2, rTitle.right + 4, rTitle.bottom + 3, 3),
         width: 2.5,
         opacity: 0.88,
-        weight: 0.55,
+        weight: 0.45,
       });
 
       // Prepare icon paths for stroke-by-stroke reveal
@@ -265,11 +270,15 @@ export function createScrollInkLayer({
         return { el: p, len };
       });
 
+      // Invisible guide curve glides smoothly over the icon while strokes draw
+      const iconStartX = rTitle.right + 10;
+      const iconEndX = rTitle.right + 50;
+      const iconMidY = rTitle.top + rTitle.height * 0.5;
       rawItems.push({
-        d: makeUnderline(rTitle.right + 10, rTitle.right + 52, rTitle.bottom + 3, -1),
+        d: `M ${iconStartX.toFixed(1)},${iconMidY.toFixed(1)} Q ${((iconStartX + iconEndX) / 2).toFixed(1)},${(iconMidY - 8).toFixed(1)} ${iconEndX.toFixed(1)},${iconMidY.toFixed(1)}`,
         width: 0.01,
         opacity: 0,
-        weight: 0.65,
+        weight: 0.55,
         onUpdate: (p) => {
           const n = iconLens.length;
           iconLens.forEach((item, i) => {
@@ -281,8 +290,19 @@ export function createScrollInkLayer({
         },
       });
 
-      prevX = rBadge.cx;
-      prevY = rBadge.bottom + 8;
+      // Start the next diagonal curve cleanly from the right/bottom side of this step
+      // so the pen never cuts straight down over the text body
+      const nextStepEl = stepEls[idx + 1];
+      if (nextStepEl) {
+        const nextBadge = nextStepEl.querySelector('[data-step-circle]');
+        const rNextBadge = rectInPage(nextBadge, pageRect);
+        const goRight = rNextBadge.cx > rBadge.cx;
+        prevX = goRight ? rBadge.right - 4 : rBadge.left + 4;
+        prevY = rBadge.bottom + 4;
+      } else {
+        prevX = rBadge.cx;
+        prevY = rBadge.bottom + 6;
+      }
     });
 
     // 4. Process -> Work heading + underline
@@ -353,25 +373,39 @@ export function createScrollInkLayer({
       },
     });
 
-    // Distribute weights across normalized progress [0..1]
-    const totalWeight = rawItems.reduce((acc, item) => acc + item.weight, 0);
-    let cursor = 0;
+    // Anchor every segment directly to its real document-Y span so the pen
+    // always traces the exact curve inside the reader's viewport (no jumping up into navbar)
+    const docAnchorY = rawItems.map((item) => {
+      const tmp = document.createElementNS(SVG_NS, 'path');
+      tmp.setAttribute('d', item.d);
+      const len = Math.max(1, tmp.getTotalLength());
+      const pStart = tmp.getPointAtLength(0);
+      const pEnd = tmp.getPointAtLength(len);
+      return { minY: Math.min(pStart.y, pEnd.y), maxY: Math.max(pStart.y, pEnd.y) };
+    });
+
+    // Enforce strictly monotonic scroll windows mapped to document height
+    let lastEnd = 0;
+    const minSpan = 60;
+    const firstHeroStart = Math.max(0, (document.querySelector('.hero')?.offsetHeight || 600) * 0.42);
 
     rawItems.forEach((item, idx) => {
       const pathEl = createPath(item.d, item.width, item.opacity);
-      const start = cursor / totalWeight;
-      cursor += item.weight;
-      const end = cursor / totalWeight;
+      const geom = docAnchorY[idx];
+      const targetStart = idx === 0 ? firstHeroStart : Math.max(lastEnd, geom.minY - 80);
+      const targetEnd = Math.max(targetStart + minSpan, geom.maxY + 20);
+      lastEnd = targetEnd;
+
       const seg = addSegment(pathEl, {
-        startY: start,
-        endY: end,
+        startY: targetStart,
+        endY: targetEnd,
         color: prevColors[idx] || getInkColor(),
         onUpdate: item.onUpdate,
       });
       if (prevColors[idx]) seg.hasDrawn = true;
     });
 
-    totalScrollSpan = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    totalScrollSpan = Math.max(1, lastEnd);
 
     if (preserveProgress) {
       update(prevRatio);
@@ -385,11 +419,12 @@ export function createScrollInkLayer({
     lastProgressRatio = clamped;
 
     const currentInk = getInkColor();
+    const docY = clamped * totalScrollSpan;
     let activeTip = null;
     let isWriting = false;
 
     for (const seg of segments) {
-      const local = (clamped - seg.startY) / Math.max(0.0001, seg.endY - seg.startY);
+      const local = (docY - seg.startY) / Math.max(1, seg.endY - seg.startY);
       const p = Math.max(0, Math.min(1, local));
 
       // Lock stroke color the moment it begins drawing
@@ -398,7 +433,6 @@ export function createScrollInkLayer({
         seg.color = currentInk;
         seg.el.setAttribute('stroke', currentInk);
       } else if (p <= 0.001 && seg.hasDrawn) {
-        // Rewound completely: allow new ink colour next time it draws
         seg.hasDrawn = false;
       }
 
@@ -408,6 +442,7 @@ export function createScrollInkLayer({
       if (p > 0 && p < 1) {
         const pt = seg.el.getPointAtLength(seg.length * p);
         const svgRect = svgEl.getBoundingClientRect();
+        // Exact nib alignment directly on SVG curve coordinate
         activeTip = {
           x: svgRect.left + pt.x,
           y: svgRect.top + pt.y,
@@ -416,22 +451,16 @@ export function createScrollInkLayer({
       }
     }
 
-    // Clamp pen vertical viewport height gently inside 30%-85% while scrolling
-    if (activeTip) {
-      const vh = window.innerHeight;
-      activeTip.y = Math.max(vh * 0.24, Math.min(vh * 0.86, activeTip.y));
-    }
-
     return { activeTip, isWriting };
   }
 
   function getScrollRatio() {
-    totalScrollSpan = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const heroHeight = document.querySelector('.hero')?.offsetHeight || 600;
-    const startOffset = heroHeight * 0.12;
-    const effective = Math.max(0, window.scrollY - startOffset);
-    const span = Math.max(1, totalScrollSpan - startOffset);
-    return Math.max(0, Math.min(1, effective / span));
+    // Focal reading line sits cleanly ~56% down the viewport
+    // Guaranteed to reach 1.0 by the very bottom of the page
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const t = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+    const focalDocY = window.scrollY + window.innerHeight * (0.48 + t * 0.52);
+    return Math.max(0, Math.min(1, focalDocY / Math.max(1, totalScrollSpan)));
   }
 
   function showAllImmediately() {

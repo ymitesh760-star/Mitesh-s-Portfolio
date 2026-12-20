@@ -72,8 +72,8 @@ function init() {
   }
   syncSoundButton();
 
-  soundToggleBtn?.addEventListener('click', () => {
-    penSound.toggle();
+  soundToggleBtn?.addEventListener('click', async () => {
+    await penSound.toggle();
     syncSoundButton();
   });
 
@@ -144,12 +144,9 @@ function init() {
       // Smoothly ease 55% toward target each frame (normalized around 60fps)
       const ease = 1 - Math.pow(1 - 0.55, dt * 60);
       const prevX = pen.x;
-      const prevY = pen.y;
       pen.x += (pen.targetX - pen.x) * ease;
       pen.y += (pen.targetY - pen.y) * ease;
       pen.vx = pen.x - prevX;
-      const penSpeed = Math.hypot(pen.vx, pen.y - prevY);
-      penSound.update(pen.writing && !pen.dipping, penSpeed);
 
       // Velocity-based tilt up to ±9deg around base ~32deg
       const tiltOffset = Math.max(-9, Math.min(9, pen.vx * 0.42));
@@ -176,6 +173,11 @@ function init() {
     getInkColor,
     onPenMove: (x, y, writing, force) => {
       setPenTarget(x, y, writing, force);
+      if (writing && heroController?.isDoodling()) {
+        penSound.triggerDrawScratch(6);
+      } else if (!writing && heroController?.isDoodling()) {
+        penSound.stop();
+      }
     },
     onIntroComplete: () => {
       document.body.classList.add('intro-done');
@@ -199,9 +201,19 @@ function init() {
     waxSealEl,
   });
 
+  let lastScrollY = window.scrollY;
+
   function updateOnScroll() {
     const sy = window.scrollY;
+    const deltaY = sy - lastScrollY;
+    lastScrollY = sy;
+
     siteNav.classList.toggle('is-scrolled', sy > 36);
+
+    // Trigger soft audible paper scratch on scroll
+    if (Math.abs(deltaY) > 1) {
+      penSound.triggerScrollScratch(deltaY);
+    }
 
     // Scrolling immediately completes the intro
     if (!heroController.isIntroDone() && sy > 14) {
@@ -215,7 +227,18 @@ function init() {
 
     if (heroController.isIntroDone() && !heroController.isDoodling() && !pen.dipping) {
       if (activeTip && sy > 20) {
-        setPenTarget(activeTip.x, activeTip.y, isWriting);
+        // Keep pen vertically inside safe viewport area below fixed navbar (76px)
+        const safeY = Math.max(76, Math.min(window.innerHeight - 24, activeTip.y));
+        setPenTarget(activeTip.x, safeY, isWriting);
+      } else if (!activeTip && ratio >= 0.94 && waxSealEl) {
+        // Gracefully rest lifted pen diagonally beside the red MHY wax seal,
+        // well above the footer divider line on both desktop and mobile (390px)
+        const sealRect = waxSealEl.getBoundingClientRect();
+        const footerEl = document.querySelector('.site-footer');
+        const footerTop = footerEl ? footerEl.getBoundingClientRect().top : window.innerHeight;
+        const restX = Math.min(window.innerWidth - 36, sealRect.right + 18);
+        const restY = Math.min(footerTop - 36, sealRect.top + sealRect.height * 0.44);
+        setPenTarget(restX, Math.max(76, restY), false);
       } else if (sy <= 20) {
         pen.writing = false;
       }
@@ -319,6 +342,12 @@ function init() {
 
   waxSealEl?.addEventListener('click', copyEmailFromSeal);
 
+  // ---------------- Footer Back-to-Top Rewind Button ----------------
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  backToTopBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   // ---------------- Debounced Resize (150ms) ----------------
   let resizeTimer = 0;
   window.addEventListener('resize', () => {
@@ -328,6 +357,13 @@ function init() {
       scrollInk.buildPaths(true);
       if (prefersReduced) scrollInk.showAllImmediately();
     }, 150);
+  });
+
+  // Re-measure SVG paths after images/assets finish loading so coordinates never drift
+  window.addEventListener('load', () => {
+    heroController.resize();
+    scrollInk.buildPaths(true);
+    if (prefersReduced) scrollInk.showAllImmediately();
   });
 
   // ---------------- Boot ----------------
