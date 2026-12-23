@@ -750,13 +750,6 @@ body.intro-done .reveal-after-intro {
   align-items: start;
 }
 
-/* Center the 5th card cleanly on the last row (desktop/tablet) */
-.work-grid-5 .polaroid-centered {
-  grid-column: 1 / -1;
-  width: min(100%, calc((100% - clamp(2rem, 3.6vw, 2.8rem)) / 2));
-  margin-inline: auto;
-}
-
 .polaroid {
   position: relative;
   background: var(--paper-card);
@@ -1172,11 +1165,6 @@ body.intro-done .reveal-after-intro {
 
   .work-grid {
     grid-template-columns: 1fr;
-  }
-
-  .work-grid-5 .polaroid-centered {
-    grid-column: auto;
-    width: 100%;
   }
 
   .process-step.step-left,

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <defs>
+    <linearGradient id="vfBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="55%" stop-color="#111a2e" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <radialGradient id="vfGlow" cx="50%" cy="48%" r="42%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#0b1120" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Sleek dark navy/slate gradient background -->
+  <rect width="960" height="600" fill="url(#vfBg)" />
+  <rect width="960" height="600" fill="url(#vfGlow)" />
+
+  <!-- Subtle rounded app-icon container card with generous breathing room -->
+  <rect
+    x="338"
+    y="158"
+    width="284"
+    height="284"
+    rx="64"
+    fill="#090d14"
+    stroke="#ffffff"
+    stroke-opacity="0.08"
+    stroke-width="2"
+  />
+
+  <!-- Centered Voice Flow waveform logo (5 rounded white bars + green dot) -->
+  <g transform="translate(480, 300)">
+    <!-- Bar 1 (leftmost, shortest) -->
+    <rect x="-78" y="-17" width="20" height="34" rx="10" fill="#f8fafc" />
+    <!-- Bar 2 -->
+    <rect x="-44" y="-44" width="20" height="88" rx="10" fill="#f8fafc" />
+    <!-- Bar 3 (center, tallest) -->
+    <rect x="-10" y="-68" width="20" height="136" rx="10" fill="#f8fafc" />
+    <!-- Bar 4 -->
+    <rect x="24" y="-44" width="20" height="88" rx="10" fill="#f8fafc" />
+    <!-- Bar 5 (rightmost, shortest) -->
+    <rect x="58" y="-17" width="20" height="34" rx="10" fill="#f8fafc" />
+    <!-- Signature active emerald/green dot -->
+    <circle cx="68" cy="-58" r="10.5" fill="#22c55e" />
+  </g>
+</svg>
