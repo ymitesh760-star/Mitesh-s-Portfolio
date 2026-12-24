@@ -3,20 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f6f2e9" />
-    <title>Mitesh H Yadav — The Ink Portfolio</title>
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>Mitesh Yadav — Editorial Monograph</title>
     <meta
       name="description"
-      content="Mitesh H Yadav — B.Tech CSE student, full-stack builder &amp; AI/LLM researcher. An interactive dotted-notebook portfolio written live by a fountain pen."
+      content="Mitesh Yadav — B.Tech CSE student at ITM Skills University. Aspiring software engineer, independent thinker, and product builder exploring Full-Stack, AI/ML, Automation, and Problem Solving."
     />
 
     <!-- Open Graph / WhatsApp / LinkedIn -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mitesh-s-portfolio-ebon.vercel.app/" />
-    <meta property="og:title" content="Mitesh H Yadav — The Ink Portfolio" />
+    <meta property="og:title" content="Mitesh Yadav — Editorial Monograph" />
     <meta
       property="og:description"
-      content="Mitesh H Yadav — B.Tech CSE student, full-stack builder &amp; AI/LLM researcher. An interactive dotted-notebook portfolio written live by a fountain pen."
+      content="B.Tech CSE student, aspiring software engineer, and product builder. A quiet digital journal of shipped software, AI/ML experiments, and engineering decisions."
     />
     <meta property="og:image" content="https://mitesh-s-portfolio-ebon.vercel.app/og-preview.jpg" />
     <meta property="og:image:width" content="1200" />
@@ -24,542 +24,481 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mitesh H Yadav — The Ink Portfolio" />
+    <meta name="twitter:title" content="Mitesh Yadav — Editorial Monograph" />
     <meta
       name="twitter:description"
-      content="Mitesh H Yadav — B.Tech CSE student, full-stack builder &amp; AI/LLM researcher. An interactive dotted-notebook portfolio written live by a fountain pen."
+      content="B.Tech CSE student, aspiring software engineer, and product builder. A quiet digital journal of shipped software, AI/ML experiments, and engineering decisions."
     />
     <meta name="twitter:image" content="https://mitesh-s-portfolio-ebon.vercel.app/og-preview.jpg" />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Fonts: Instrument Serif, Caveat (Google Fonts) & Satoshi (Fontshare) -->
+    <!-- Typography: Instrument Serif (display), Inter (body), JetBrains Mono (index labels) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
   </head>
 
   <body>
-    <!-- Subtle fixed SVG feTurbulence paper grain overlay -->
-    <svg class="paper-grain" aria-hidden="true" width="100%" height="100%">
-      <filter id="ink-paper-noise">
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.82"
-          numOctaves="3"
-          stitchTiles="stitch"
-        />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#ink-paper-noise)" />
-    </svg>
+    <!-- Minimal Floating Index Nav -->
+    <header class="index-nav" id="indexNav">
+      <div class="container nav-inner">
+        <a href="#top" class="wordmark" aria-label="Mitesh Yadav home">Mitesh Yadav</a>
+        <div class="nav-right-group">
+          <nav class="nav-links mono" aria-label="Monograph index">
+            <a href="#approach"><span>02</span> Approach</a>
+            <a href="#works"><span>03</span> Works</a>
+            <a href="#journey"><span>04</span> Journey</a>
+            <a href="#direction"><span>05</span> Direction</a>
+            <a href="#contact"><span>06</span> Contact</a>
+          </nav>
 
-    <!-- Fixed Navigation -->
-    <header class="site-nav" id="siteNav">
-      <div class="nav-inner">
-        <a href="#top" class="wordmark" aria-label="Mitesh H Yadav home">Mitesh H Yadav<span class="wordmark-dot">.</span></a>
-
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <span class="nav-dot" aria-hidden="true">·</span>
-          <a href="#process">Process</a>
-          <span class="nav-dot" aria-hidden="true">·</span>
-          <a href="#work">Work</a>
-          <span class="nav-dot" aria-hidden="true">·</span>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="nav-right">
-          <button
-            type="button"
-            id="soundToggleBtn"
-            class="sound-toggle-btn"
-            aria-label="Toggle pen writing sound"
-            aria-pressed="false"
-            title="pen sound"
-          >
-            <svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 5L6 9H2v6h4l5 4V5z" />
-              <line x1="23" y1="9" x2="17" y2="15" />
-              <line x1="17" y1="9" x2="23" y2="15" />
-            </svg>
-            <svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M11 5L6 9H2v6h4l5 4V5z" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-          </button>
-
-          <a href="#contact" class="pill pill-dark nav-cta">
-            Let's talk <span aria-hidden="true">↗</span>
-          </a>
+          <div class="nav-tools">
+            <button
+              type="button"
+              id="terminalToggleBtn"
+              class="nav-tool-btn mono"
+              aria-label="Open developer terminal"
+              title="Terminal (Cmd/Ctrl+K)"
+            >
+              &gt;_
+            </button>
+            <button
+              type="button"
+              id="assistantToggleBtn"
+              class="nav-tool-btn mono"
+              aria-label="Open MITESH.EXE portfolio guide"
+            >
+              MITESH.EXE
+            </button>
+          </div>
         </div>
       </div>
     </header>
 
-    <!-- Main Document Container (holds full-doc continuous SVG ink overlay) -->
-    <main id="page" class="page">
-      <!-- Continuous Scroll-Linked SVG Ink Layer -->
-      <svg
-        id="inkOverlay"
-        class="ink-overlay"
-        aria-hidden="true"
-        xmlns="http://www.w3.org/2000/svg"
-      ></svg>
-
-      <!-- ================= HERO ================= -->
-      <section id="top" class="hero" aria-label="Introduction">
-        <canvas id="doodleCanvas" class="doodle-canvas" aria-hidden="true"></canvas>
-
-        <div class="hero-content">
-          <div class="hero-calligraphy-wrap">
-            <p id="heroGreeting" class="hero-greeting" aria-label="hi, i'm mitesh"></p>
-            <div class="hero-word-wrap" id="heroWordWrap">
-              <canvas
-                id="heroCanvas"
-                class="hero-canvas"
-                role="img"
-                aria-label="Handwritten word: portfolio"
-              ></canvas>
-            </div>
+    <main id="top">
+      <!-- ================= 01 / OPENING STATEMENT ================= -->
+      <section class="chapter hero" aria-label="Opening statement">
+        <div class="container">
+          <div class="hero-top-meta mono reveal">
+            <p class="colophon">
+              01 / MONOGRAPH · B.TECH CSE, ITM SKILLS UNIVERSITY (2025–2029)
+            </p>
+            <p class="colophon colophon-right">MUMBAI, IN</p>
           </div>
 
-          <h1 class="hero-headline reveal-after-intro">
-            I build intelligent web apps and <em>creative digital</em> experiences.
+          <h1 class="opening-title reveal">
+            Building practical software through
+            <em>clarity, curiosity,</em> and steady iteration.
           </h1>
 
-          <p class="hero-sub reveal-after-intro">
-            Computer Science student &amp; hands-on builder exploring Node.js, Python, and
-            trustworthy AI—turning complex ideas into interactive web experiences.
-          </p>
-
-          <div class="hero-actions reveal-after-intro">
-            <a href="#work" class="pill pill-dark">See my work ↓</a>
-            <a href="#contact" class="pill pill-ghost">Let's talk</a>
-          </div>
-        </div>
-
-        <!-- Doodle Clear Button (visible after user draws on hero) -->
-        <button
-          type="button"
-          id="clearDoodleBtn"
-          class="clear-doodle-btn"
-          aria-label="Clear hero doodle"
-        >
-          clear ✕
-        </button>
-
-        <!-- Ink Bottle Prop (bottom right of hero) -->
-        <div class="ink-bottle-wrap reveal-after-intro">
-          <span class="bottle-hint" aria-hidden="true">dip me ↘</span>
-          <button
-            type="button"
-            id="inkBottleBtn"
-            class="ink-bottle-btn"
-            aria-label="Dip fountain pen to cycle ink colour"
-            title="Click to dip pen and change ink colour"
-          >
-            <span id="inkBottleMount"></span>
-            <span id="inkRipple" class="ink-ripple" aria-hidden="true"></span>
-          </button>
-          <span id="inkSwatchLabel" class="ink-swatch-label" aria-live="polite">Deep Blue-Black</span>
-        </div>
-
-        <div class="scroll-cue reveal-after-intro" aria-hidden="true">
-          <span>scroll to write</span>
-          <span class="scroll-arrow">↓</span>
-        </div>
-      </section>
-
-      <!-- ================= ABOUT ================= -->
-      <section id="about" class="section about-section" aria-labelledby="aboutTitle">
-        <div class="container about-grid">
-          <div class="about-left">
-            <p class="kicker">About</p>
-            <h2 id="aboutTitle" class="hand-heading about-heading" data-ink-write="about">
-              Part developer, part researcher, always iterating.
-            </h2>
-          </div>
-
-          <div class="about-right fade-section" data-reveal="about">
-            <p class="about-copy">
-              I'm Mitesh Yadav, a B.Tech CSE student at ITM Skills University focused on
-              building practical software and interactive web experiences. From researching
-              automated hallucination detection in LLMs to shipping custom mobile-first web
-              apps and AI-assisted designs, I love refining every visual and functional
-              detail until it feels polished.
+          <div class="hero-lower reveal">
+            <p class="opening-lead">
+              I’m Mitesh Yadav — an aspiring software engineer, independent thinker, and
+              product builder working across full-stack systems, applied AI/ML, automation,
+              and thoughtful problem solving.
             </p>
 
-            <p class="role-line">B.Tech CSE Student &amp; Full-Stack Builder</p>
+            <dl class="hero-index-meta mono">
+              <div>
+                <dt>FOCUS</dt>
+                <dd>Full-Stack · AI/ML · Automation</dd>
+              </div>
+              <div>
+                <dt>AVAILABILITY</dt>
+                <dd>Internships &amp; Collaborations</dd>
+              </div>
+            </dl>
+          </div>
 
-            <ul class="skills-list" aria-label="Skills">
-              <li class="skill-pill">JavaScript &amp; Node.js</li>
-              <li class="skill-pill">Python</li>
-              <li class="skill-pill">Software Engineering</li>
-              <li class="skill-pill">AI &amp; LLM Research</li>
-              <li class="skill-pill">Interactive Web Design</li>
-              <li class="skill-pill">Git &amp; Version Control</li>
-              <li class="skill-pill">Creative AI Prompting</li>
+          <div class="hero-footer reveal">
+            <a href="#works" class="text-link mono">Selected Works ↓</a>
+            <span class="hero-meta mono">INDEX · 06 SHIPPED PROJECTS · 03 CREDENTIALS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 02 / HOW I THINK & BUILD ================= -->
+      <section id="approach" class="chapter rule-top" aria-labelledby="approachTitle">
+        <div class="container chapter-grid">
+          <div class="chapter-aside">
+            <p class="chapter-label mono sticky-label">02 / HOW I THINK &amp; BUILD</p>
+          </div>
+
+          <div class="chapter-body">
+            <h2 id="approachTitle" class="section-heading reveal">
+              Start with a real problem, keep the architecture honest, ship it to the browser.
+            </h2>
+
+            <p class="prose reveal">
+              I prefer learning by building things that leave my local machine. Whether I’m
+              designing a cross-platform dictation tool, deploying a machine-learning spam
+              filter, or shaping an editorial storefront, the goal is the same: understand
+              the constraint first, remove unnecessary friction, and refine the details that
+              actually hold up in daily use.
+            </p>
+
+            <ol class="ledger-list reveal" aria-label="Engineering loop">
+              <li class="ledger-row">
+                <span class="mono ledger-idx">I</span>
+                <span class="ledger-name">Notice &amp; Question</span>
+                <span class="ledger-desc">Find the real friction or bottleneck first before reaching for a framework, API, or model.</span>
+              </li>
+              <li class="ledger-row">
+                <span class="mono ledger-idx">II</span>
+                <span class="ledger-name">Prototype Quickly</span>
+                <span class="ledger-desc">Turn the idea into a small working slice fast so assumptions meet real interaction early.</span>
+              </li>
+              <li class="ledger-row">
+                <span class="mono ledger-idx">III</span>
+                <span class="ledger-name">Weigh Trade-offs</span>
+                <span class="ledger-desc">Test edge cases, simplify architecture across Python and JavaScript, and drop complexity that doesn’t earn its place.</span>
+              </li>
+              <li class="ledger-row">
+                <span class="mono ledger-idx">IV</span>
+                <span class="ledger-name">Ship &amp; Refine</span>
+                <span class="ledger-desc">Deploy live, check responsiveness across screens, and keep polishing based on actual use.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 03 / SELECTED WORKS ================= -->
+      <section id="works" class="chapter rule-top" aria-labelledby="worksTitle">
+        <div class="container">
+          <div class="works-head reveal">
+            <div>
+              <p class="chapter-label mono">03 / SELECTED WORKS</p>
+              <h2 id="worksTitle" class="section-heading">Case-Study Archive</h2>
+            </div>
+            <p class="works-hint mono">SELECT ANY ENTRY TO READ NOTES →</p>
+          </div>
+
+          <div class="archive-list" id="archiveList" role="list">
+            <!-- Populated cleanly from src/monograph/data.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 04 / JOURNEY ================= -->
+      <section id="journey" class="chapter rule-top" aria-labelledby="journeyTitle">
+        <div class="container chapter-grid">
+          <div class="chapter-aside">
+            <p class="chapter-label mono sticky-label">04 / JOURNEY</p>
+          </div>
+
+          <div class="chapter-body">
+            <h2 id="journeyTitle" class="section-heading reveal">
+              From foundational coursework to shipped cross-platform software.
+            </h2>
+
+            <ol class="journey-list reveal" id="journeyList" aria-label="Builder journey">
+              <!-- Populated cleanly from src/monograph/data.js -->
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 05 / DIRECTION & STUDY ================= -->
+      <section id="direction" class="chapter rule-top" aria-labelledby="directionTitle">
+        <div class="container chapter-grid">
+          <div class="chapter-aside">
+            <p class="chapter-label mono sticky-label">05 / DIRECTION &amp; STUDY</p>
+          </div>
+
+          <div class="chapter-body">
+            <h2 id="directionTitle" class="section-heading reveal">
+              Where my curiosity is pulling me next.
+            </h2>
+
+            <p class="prose reveal">
+              I’m deepening my foundations in software engineering, reliable full-stack
+              products, and applied AI/ML — with particular focus on intelligent systems,
+              voice-driven utilities, and practical automation that solves real problems
+              instead of chasing hype.
+            </p>
+
+            <div class="credentials-block reveal">
+              <p class="mono credentials-heading">VERIFIED CREDENTIALS</p>
+              <ul class="credentials-list" id="credentialsList">
+                <!-- Populated from src/monograph/data.js -->
+              </ul>
+            </div>
+
+            <!-- Living Build Journal -->
+            <ul class="journal-list reveal" id="buildJournalList" aria-label="Living build journal">
+              <!-- Populated from src/monograph/labData.js -->
             </ul>
+
+            <!-- Compact Optional Developer Mini Challenge -->
+            <div class="challenge-bar reveal">
+              <p class="mono">OPTIONAL · 3 QUICK LOGIC &amp; DEBUG CHECKS</p>
+              <button
+                type="button"
+                id="challengeToggleBtn"
+                class="mono-btn-ghost mono"
+                aria-expanded="false"
+                aria-controls="challengePanel"
+              >
+                Open Mini Challenge
+              </button>
+            </div>
+            <div id="challengePanel" class="challenge-panel" hidden></div>
           </div>
         </div>
       </section>
 
-      <!-- ================= PROCESS ================= -->
-      <section id="process" class="section process-section" aria-labelledby="processTitle">
+      <!-- ================= INTERACTIVE LAB & CONSTELLATION ================= -->
+      <section id="lab" class="chapter rule-top" aria-labelledby="labTitle">
         <div class="container">
-          <div class="section-head">
-            <p class="kicker">My Process</p>
-            <h2 id="processTitle" class="hand-heading" data-ink-write="process">
-              From blank page to shipped code.
-            </h2>
-          </div>
-
-          <ol class="process-zigzag">
-            <li class="process-step step-left" data-step="0">
-              <div class="step-badge" data-step-circle="0">
-                <span class="step-num">01</span>
-              </div>
-              <div class="step-body">
-                <div class="step-title-row">
-                  <h3 class="step-title" data-step-title="0">Talk</h3>
-                  <div class="step-icon-slot" data-step-icon="talk" aria-hidden="true"></div>
-                </div>
-                <p class="step-desc">
-                  Understanding the goal, user flow, and the exact problem worth solving.
-                </p>
-              </div>
-            </li>
-
-            <li class="process-step step-right" data-step="1">
-              <div class="step-badge" data-step-circle="1">
-                <span class="step-num">02</span>
-              </div>
-              <div class="step-body">
-                <div class="step-title-row">
-                  <h3 class="step-title" data-step-title="1">Sketch</h3>
-                  <div class="step-icon-slot" data-step-icon="sketch" aria-hidden="true"></div>
-                </div>
-                <p class="step-desc">
-                  Mapping architecture, ER diagrams, prompts, and visual layouts.
-                </p>
-              </div>
-            </li>
-
-            <li class="process-step step-left" data-step="2">
-              <div class="step-badge" data-step-circle="2">
-                <span class="step-num">03</span>
-              </div>
-              <div class="step-body">
-                <div class="step-title-row">
-                  <h3 class="step-title" data-step-title="2">Build</h3>
-                  <div class="step-icon-slot" data-step-icon="build" aria-hidden="true"></div>
-                </div>
-                <p class="step-desc">
-                  Writing clean code, wiring APIs, and iterating fast on feedback.
-                </p>
-              </div>
-            </li>
-
-            <li class="process-step step-right" data-step="3">
-              <div class="step-badge" data-step-circle="3">
-                <span class="step-num">04</span>
-              </div>
-              <div class="step-body">
-                <div class="step-title-row">
-                  <h3 class="step-title" data-step-title="3">Launch</h3>
-                  <div class="step-icon-slot" data-step-icon="launch" aria-hidden="true"></div>
-                </div>
-                <p class="step-desc">
-                  Testing on mobile and desktop, optimizing performance, and deploying live.
-                </p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- ================= WORK ================= -->
-      <section id="work" class="section work-section" aria-labelledby="workTitle">
-        <div class="container">
-          <div class="section-head">
-            <p class="kicker">Selected Work</p>
-            <h2 id="workTitle" class="hand-heading work-heading" data-ink-write="work">
-              Things I've built &amp; explored.
-            </h2>
-          </div>
-
-          <div class="work-grid work-grid-6">
-            <!-- Project 1: DocuFlow -->
-            <article class="polaroid" data-tilt="-1.6" data-work-index="0">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="polaroid-tick-anchor" data-tick="0"></div>
-              <a
-                href="https://docu-flow-five.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="polaroid-frame"
-                aria-label="Open DocuFlow live site"
-              >
-                <img
-                  src="/assets/work/docuflow.jpg?v=2"
-                  alt="DocuFlow live application screenshot"
-                  width="960"
-                  height="600"
-                />
-              </a>
-              <div class="polaroid-caption">
-                <h3>DocuFlow</h3>
-                <p>Clean document workflow web app built for fast organization, previewing, and productivity.</p>
-                <div class="polaroid-links">
-                  <a href="https://docu-flow-five.vercel.app" target="_blank" rel="noopener noreferrer" class="polaroid-live-link">Live site ↗</a>
-                  <a href="https://github.com/ymitesh760-star/DocuFlow-" target="_blank" rel="noopener noreferrer" class="polaroid-gh-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 2: SMS Shield -->
-            <article class="polaroid" data-tilt="1.5" data-work-index="1">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="polaroid-tick-anchor" data-tick="1"></div>
-              <a
-                href="https://intelligent-sms-shield.streamlit.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="polaroid-frame"
-                aria-label="Open SMS Shield live app"
-              >
-                <img
-                  src="/assets/work/sms-shield.jpg?v=2"
-                  alt="SMS Shield telecom spam filter screenshot"
-                  width="960"
-                  height="600"
-                />
-              </a>
-              <div class="polaroid-caption">
-                <h3>SMS Shield</h3>
-                <p>Machine-learning telecom spam filter detecting phishing and unwanted SMS messages in real time.</p>
-                <div class="polaroid-links">
-                  <a href="https://intelligent-sms-shield.streamlit.app/" target="_blank" rel="noopener noreferrer" class="polaroid-live-link">Live app ↗</a>
-                  <a href="https://github.com/ymitesh760-star/SMS-Shield-Telecom-Spam-Filter-ML-Major-Project-" target="_blank" rel="noopener noreferrer" class="polaroid-gh-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 3: VOX AI -->
-            <article class="polaroid" data-tilt="-1.3" data-work-index="2">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="polaroid-tick-anchor" data-tick="2"></div>
-              <a
-                href="https://vox-ai-olive.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="polaroid-frame"
-                aria-label="Open VOX AI live site"
-              >
-                <img
-                  src="/assets/work/vox-ai.jpg?v=2"
-                  alt="VOX AI web application screenshot"
-                  width="960"
-                  height="600"
-                />
-              </a>
-              <div class="polaroid-caption">
-                <h3>VOX AI</h3>
-                <p>AI-powered interactive web experience combining sleek frontend engineering with smart automation.</p>
-                <div class="polaroid-links">
-                  <a href="https://vox-ai-olive.vercel.app/" target="_blank" rel="noopener noreferrer" class="polaroid-live-link">Live site ↗</a>
-                  <a href="https://github.com/ymitesh760-star/VOX-AI" target="_blank" rel="noopener noreferrer" class="polaroid-gh-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 4: DJMITESHHH_75 -->
-            <article class="polaroid" data-tilt="1.7" data-work-index="3">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="polaroid-tick-anchor" data-tick="3"></div>
-              <a
-                href="https://djmiteshhh-75.vercel.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="polaroid-frame"
-                aria-label="Open DJMITESHHH_75 live site"
-              >
-                <img
-                  src="/assets/work/djmiteshhh.jpg?v=2"
-                  alt="DJMITESHHH_75 music and remix site screenshot"
-                  width="960"
-                  height="600"
-                />
-              </a>
-              <div class="polaroid-caption">
-                <h3>DJMITESHHH_75</h3>
-                <p>Custom music &amp; remix showcase featuring bold visuals, audio polish, and responsive playback.</p>
-                <div class="polaroid-links">
-                  <a href="https://djmiteshhh-75.vercel.app/" target="_blank" rel="noopener noreferrer" class="polaroid-live-link">Live site ↗</a>
-                  <a href="https://github.com/ymitesh760-star/DJMITESHHH_75" target="_blank" rel="noopener noreferrer" class="polaroid-gh-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 5: StyleNest -->
-            <article class="polaroid" data-tilt="-1.1" data-work-index="4">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="polaroid-tick-anchor" data-tick="4"></div>
-              <a
-                href="https://www.stylenest.lifestyle/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="polaroid-frame"
-                aria-label="Open StyleNest live storefront"
-              >
-                <img
-                  src="/assets/work/stylenest.jpg?v=2"
-                  alt="StyleNest e-commerce fashion and lifestyle storefront screenshot"
-                  width="960"
-                  height="600"
-                />
-              </a>
-              <div class="polaroid-caption">
-                <h3>StyleNest</h3>
-                <p>A modern e-commerce fashion and lifestyle storefront built for seamless browsing and shopping.</p>
-                <div class="polaroid-links">
-                  <a href="https://www.stylenest.lifestyle/" target="_blank" rel="noopener noreferrer" class="polaroid-live-link">Live site ↗</a>
-                  <a href="https://github.com/ymitesh760-star/StyleNest-Ecommerce" target="_blank" rel="noopener noreferrer" class="polaroid-gh-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 6: Voice Flow -->
-            <article class="polaroid" data-tilt="1.4" data-work-index="5">
-              <div class="polaroid-tape" aria-hidden="true"></div>
-              <div class="polaroid-tick-anchor" data-tick="5"></div>
-              <a
-                href="https://github.com/ymitesh760-star/voice-flow/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="polaroid-frame"
-                aria-label="Download latest Voice Flow release"
-              >
-                <img
-                  src="/assets/work/voice-flow.svg"
-                  alt="Voice Flow cross-platform voice dictation app logo"
-                  width="960"
-                  height="600"
-                />
-              </a>
-              <div class="polaroid-caption">
-                <h3>Voice Flow</h3>
-                <p>A cross-platform Wispr Flow-style voice dictation utility built with FastAPI, mlx-whisper, Electron, React, and an Expo Android companion app featuring a floating mic bubble.</p>
-                <div class="polaroid-links">
-                  <a href="https://github.com/ymitesh760-star/voice-flow/releases/latest" target="_blank" rel="noopener noreferrer" class="polaroid-live-link">Download ↗</a>
-                  <a href="https://github.com/ymitesh760-star/voice-flow" target="_blank" rel="noopener noreferrer" class="polaroid-gh-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= CONTACT ================= -->
-      <section id="contact" class="section contact-section" aria-labelledby="contactTitle">
-        <div class="container contact-inner">
-          <p class="kicker">Contact</p>
-          <h2 id="contactTitle" class="hand-heading contact-heading" data-ink-write="contact">
-            Let's make something worth writing down.
+          <p class="chapter-label mono">INTERACTIVE ENVIRONMENT · SIMULATED WORKFLOWS</p>
+          <h2 id="labTitle" class="section-heading reveal" style="margin-top:0.65rem;">
+            Personal Automation Lab
           </h2>
-          <p class="contact-sub">
-            Have an idea, internship, or interesting project? Drop a note—I love talking
-            software, AI research, and playful web craft.
-          </p>
 
-          <div class="contact-cta-wrap">
-            <a
-              id="contactBtn"
-              href="mailto:ymitesh760@gmail.com?subject=Hi%20Mitesh%20%F0%9F%91%8B"
-              class="pill pill-dark contact-btn"
-            >
-              ymitesh760@gmail.com ↗
-            </a>
+          <div id="labTabs" class="lab-tabs" role="tablist" aria-label="Automation workflows"></div>
+          <p id="labNote" class="lab-note mono"></p>
+
+          <label class="lab-input-label mono" for="labInput">INPUT BUFFER</label>
+          <textarea
+            id="labInput"
+            class="lab-textarea mono"
+            rows="2"
+            spellcheck="false"
+            placeholder="Enter input for the selected local workflow..."
+          ></textarea>
+
+          <div id="labPipeline" class="lab-pipeline"></div>
+
+          <div class="lab-controls">
+            <button type="button" id="labRunBtn" class="mono-btn mono">Run Workflow</button>
+            <button type="button" id="labCancelBtn" class="mono-btn-ghost mono" disabled>Cancel</button>
+            <button type="button" id="labResetBtn" class="mono-btn-ghost mono">Reset</button>
           </div>
+          <div id="labOutput" class="lab-output" hidden aria-live="polite"></div>
+          <div id="labLog" class="lab-log" aria-live="polite"></div>
 
-          <div class="contact-links" aria-label="Social and portfolio links">
-            <a
-              href="https://github.com/ymitesh760-star"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-ink-link"
-            >
-              GitHub ↗
-            </a>
-            <span class="contact-sep" aria-hidden="true">·</span>
-            <a
-              href="https://www.linkedin.com/in/mitesh-yadav-b89192415"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-ink-link"
-            >
-              LinkedIn ↗
-            </a>
-            <span class="contact-sep" aria-hidden="true">·</span>
-            <a
-              href="https://mitesh-s-portfolio-ebon.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-ink-link"
-            >
-              Portfolio ↗
-            </a>
-          </div>
-
-          <!-- Wax Seal (drops in after the heart is drawn; clickable to copy email) -->
-          <div class="wax-seal-wrap">
-            <button
-              type="button"
-              id="waxSeal"
-              class="wax-seal"
-              aria-label="Copy email address"
-              title="Tap seal to copy email"
-            ></button>
-            <span class="wax-seal-hint" aria-hidden="true">tap seal to copy email</span>
-            <span id="sealToast" class="seal-toast" role="status" aria-live="polite">
-              copied ymitesh760@gmail.com ✓
-            </span>
+          <div style="margin-top:4.5rem;">
+            <p class="chapter-label mono">SKILL CONSTELLATION · SELECT A NODE</p>
+            <h2 class="section-heading reveal" style="margin-top:0.65rem;">
+              How skills connect across real builds
+            </h2>
+            <div class="constellation-grid">
+              <div id="constellationStage" class="constellation-stage">
+                <svg id="constellationLines" class="constellation-lines" aria-hidden="true"></svg>
+              </div>
+              <div id="skillPanel" class="skill-panel"></div>
+            </div>
           </div>
         </div>
       </section>
 
-      <footer class="site-footer">
-        <div class="container footer-inner">
-          <span class="wordmark footer-mark">Mitesh H Yadav<span class="wordmark-dot">.</span></span>
-          <button
-            type="button"
-            id="backToTopBtn"
-            class="footer-rewind-btn"
-            aria-label="Scroll back up to the top and rewind the pen"
-          >
-            scroll back up, the pen rewinds ↑
-          </button>
+      <!-- ================= 06 / CONTACT ================= -->
+      <section id="contact" class="chapter rule-top contact-chapter" aria-labelledby="contactTitle">
+        <div class="container chapter-grid">
+          <div class="chapter-aside">
+            <p class="chapter-label mono">06 / CONTACT</p>
+          </div>
+
+          <div class="chapter-body">
+            <h2 id="contactTitle" class="section-heading reveal">
+              If you’re building something thoughtful, <em>I’d love to talk.</em>
+            </h2>
+
+            <p class="prose reveal">
+              Open to software engineering internships, collaborative builds, and conversations
+              around full-stack development, AI/ML, and automation.
+            </p>
+
+            <div class="contact-links reveal">
+              <button
+                type="button"
+                id="copyEmailBtn"
+                class="email-trigger"
+                aria-label="Copy email address ymitesh760@gmail.com"
+              >
+                <span class="email-text">ymitesh760@gmail.com</span>
+                <span class="mono copy-status" id="copyStatus">COPY ⧉</span>
+              </button>
+
+              <div class="social-row mono">
+                <a
+                  href="https://github.com/ymitesh760-star"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+                <span class="sep" aria-hidden="true">/</span>
+                <a
+                  href="https://www.linkedin.com/in/mitesh-yadav-b89192415"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn ↗
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
-      </footer>
+      </section>
     </main>
 
-    <!-- Floating Fountain Pen Layer -->
-    <div id="penLayer" class="pen-layer" aria-hidden="true">
-      <div id="penRig" class="pen-rig">
-        <div id="penMount"></div>
+    <!-- Single-line Colophon Footer -->
+    <footer class="footer rule-top">
+      <div class="container footer-inner mono">
+        <span>© Mitesh Yadav — Editorial Monograph</span>
+        <button type="button" id="backToTopBtn" class="back-top-btn mono">
+          Back to top ↑
+        </button>
+      </div>
+    </footer>
+
+    <!-- Floating Desktop Hover Preview Image -->
+    <div id="hoverPreview" class="hover-preview" aria-hidden="true">
+      <img id="hoverPreviewImg" src="" alt="" width="960" height="600" />
+    </div>
+
+    <!-- Accessible Case-Study Drawer (Slide-Over Monograph Panel) -->
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+    <aside
+      id="caseDrawer"
+      class="case-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+      hidden
+    >
+      <div class="drawer-header">
+        <span id="drawerIndex" class="mono drawer-index">CASE STUDY · 01</span>
+        <button
+          type="button"
+          id="drawerCloseBtn"
+          class="drawer-close mono"
+          aria-label="Close case study"
+        >
+          CLOSE ×
+        </button>
+      </div>
+
+      <div class="drawer-scroll" id="drawerScroll">
+        <div class="drawer-plate">
+          <img id="drawerImg" src="" alt="" width="960" height="600" />
+        </div>
+
+        <p id="drawerDiscipline" class="mono drawer-discipline"></p>
+        <h2 id="drawerTitle" class="drawer-title"></h2>
+        <p id="drawerSummary" class="drawer-summary"></p>
+
+        <div class="drawer-links">
+          <a
+            id="drawerLiveLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="drawer-btn drawer-btn-primary mono"
+          >
+            Open Live ↗
+          </a>
+          <a
+            id="drawerGithubLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="drawer-btn drawer-btn-ghost mono"
+          >
+            GitHub Repository ↗
+          </a>
+        </div>
+
+        <div class="drawer-sections">
+          <div class="drawer-block">
+            <h3 class="mono">PROBLEM</h3>
+            <p id="drawerProblem"></p>
+          </div>
+
+          <div class="drawer-block">
+            <h3 class="mono">WHY I BUILT IT</h3>
+            <p id="drawerWhy"></p>
+          </div>
+
+          <div class="drawer-block">
+            <h3 class="mono">TECHNOLOGIES USED</h3>
+            <ul id="drawerTech" class="drawer-tech"></ul>
+          </div>
+
+          <div class="drawer-block">
+            <h3 class="mono">MY CONTRIBUTION</h3>
+            <p id="drawerContribution"></p>
+          </div>
+
+          <div class="drawer-block">
+            <h3 class="mono">KEY TECHNICAL DECISIONS</h3>
+            <p id="drawerDecisions"></p>
+          </div>
+
+          <div class="drawer-block">
+            <h3 class="mono">WHAT I LEARNED</h3>
+            <p id="drawerLearned"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" id="drawerPrevBtn" class="drawer-nav-btn mono">← Previous</button>
+        <button type="button" id="drawerNextBtn" class="drawer-nav-btn mono">Next →</button>
+      </div>
+    </aside>
+
+    <!-- Interactive Developer Terminal Overlay -->
+    <div id="terminalBackdrop" class="modal-backdrop" hidden></div>
+    <div
+      id="terminalModal"
+      class="terminal-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Developer terminal"
+      hidden
+    >
+      <div class="terminal-head mono">
+        <span>MITESH · TERMINAL (ESC TO CLOSE)</span>
+        <button type="button" id="terminalCloseBtn" class="drawer-close mono">CLOSE ×</button>
+      </div>
+      <div id="terminalBody" class="terminal-body"></div>
+      <div class="term-input-row">
+        <span class="term-prompt mono">$</span>
+        <input
+          type="text"
+          id="terminalInput"
+          class="term-input"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="type help"
+          aria-label="Terminal command input"
+        />
       </div>
     </div>
 
-    <!-- Transient ink drop particle (after dipping bottle) -->
-    <div id="inkDrop" class="ink-drop" aria-hidden="true"></div>
+    <!-- MITESH.EXE Predefined Assistant Drawer -->
+    <aside
+      id="assistantDrawer"
+      class="assistant-drawer"
+      role="dialog"
+      aria-label="MITESH.EXE portfolio guide"
+      hidden
+    >
+      <div class="assistant-head mono">
+        <span>MITESH.EXE · GUIDE</span>
+        <button type="button" id="assistantCloseBtn" class="drawer-close mono">×</button>
+      </div>
+      <div id="assistantMessages" class="assistant-messages"></div>
+      <div id="assistantChips" class="assistant-chips"></div>
+    </aside>
 
-    <script type="module" src="/src/ink/main.js"></script>
+    <script type="module" src="/src/monograph/main.js"></script>
   </body>
 </html>
