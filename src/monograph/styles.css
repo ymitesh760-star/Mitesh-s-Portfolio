@@ -7,7 +7,7 @@
   --bg: #0b0b0c;
   --surface: #131316;
   --ink: #f2efe9;
-  --muted: #8f8d88;
+  --muted: #9a9892;
   --rule: rgba(242, 239, 233, 0.1);
   --rule-strong: rgba(242, 239, 233, 0.28);
 
@@ -26,8 +26,14 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
   overflow-x: hidden;
   background: var(--bg);
+}
+
+:focus-visible {
+  outline: 1px solid rgba(242, 239, 233, 0.72);
+  outline-offset: 3px;
 }
 
 body {
