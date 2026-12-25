@@ -8,10 +8,30 @@ import { initDeveloperEnv, registerModalOpen, registerModalClose } from './lab.j
 
 function initNav() {
   const nav = document.getElementById('indexNav');
-  if (!nav) return;
-  const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const menu = document.getElementById('mobileMenu');
+  if (nav) {
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  if (menuBtn && menu) {
+    const closeMenu = () => {
+      menu.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+    };
+    menuBtn.addEventListener('click', () => {
+      const opening = menu.hidden;
+      menu.hidden = !opening;
+      menuBtn.setAttribute('aria-expanded', String(opening));
+    });
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 780) closeMenu();
+    });
+  }
 }
 
 function renderJourney() {
@@ -213,6 +233,12 @@ function initArchiveAndDrawer() {
 
   nextBtn.addEventListener('click', () => {
     populateDrawer((activeIndex + 1) % WORKS.length);
+  });
+
+  window.addEventListener('open-case-study', (e) => {
+    const id = e.detail?.id;
+    const idx = WORKS.findIndex((w) => w.id === id);
+    if (idx !== -1) openDrawer(idx, document.activeElement);
   });
 
   window.addEventListener('keydown', (e) => {

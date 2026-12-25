@@ -74,9 +74,30 @@
             >
               MITESH.EXE
             </button>
+            <button
+              type="button"
+              id="mobileMenuBtn"
+              class="nav-tool-btn mobile-menu-btn mono"
+              aria-label="Toggle section menu"
+              aria-expanded="false"
+              aria-controls="mobileMenu"
+            >
+              Menu
+            </button>
           </div>
         </div>
       </div>
+
+      <!-- Minimal Mobile Section Menu (hidden on desktop) -->
+      <nav id="mobileMenu" class="mobile-menu mono" aria-label="Mobile navigation" hidden>
+        <a href="#approach">02 Approach</a>
+        <a href="#works">03 Works</a>
+        <a href="#journey">04 Journey</a>
+        <a href="#direction">05 Direction</a>
+        <a href="#buildJournalList">Journal</a>
+        <a href="#lab">Lab</a>
+        <a href="#contact">06 Contact</a>
+      </nav>
     </header>
 
     <main id="top">
@@ -230,9 +251,18 @@
             </div>
 
             <!-- Living Build Journal -->
+            <div class="journal-section-head">
+              <p class="mono credentials-heading" style="margin:0;">LIVING BUILD JOURNAL</p>
+              <div id="journalFilters" class="journal-filters" role="group" aria-label="Filter journal entries"></div>
+            </div>
             <ul class="journal-list reveal" id="buildJournalList" aria-label="Living build journal">
-              <!-- Populated from src/monograph/labData.js -->
+              <!-- Populated from src/monograph/buildJournalData.js -->
             </ul>
+
+            <div class="tl-block reveal">
+              <p class="mono credentials-heading">DEVELOPMENT TIMELINE</p>
+              <ol class="tl-list" id="journalTimeline" aria-label="Chronological development timeline"></ol>
+            </div>
 
             <!-- Compact Optional Developer Mini Challenge -->
             <div class="challenge-bar reveal">
