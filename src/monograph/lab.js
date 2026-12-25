@@ -7,10 +7,10 @@
 import './lab.css';
 import { WORKS, JOURNEY, PROFILE } from './data.js';
 import { initFunctionalAutomationLab } from './automationLab.js';
+import { initInteractiveSkillConstellation } from './skillConstellation.js';
+import { initDeveloperChallenge } from './developerChallenge.js';
+import { initLivingBuildJournal } from './buildJournal.js';
 import {
-  SKILL_NODES,
-  BUILD_JOURNAL,
-  MINI_CHALLENGES,
   ASSISTANT_QA,
 } from './labData.js';
 
@@ -603,8 +603,8 @@ function initAssistant() {
 export function initDeveloperEnv() {
   initTerminal();
   initFunctionalAutomationLab();
-  initSkillConstellation();
-  renderBuildJournal();
-  initMiniChallenge();
+  initInteractiveSkillConstellation();
+  initLivingBuildJournal();
+  initDeveloperChallenge();
   initAssistant();
 }
